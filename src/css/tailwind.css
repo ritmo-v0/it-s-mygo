@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ---------------------------- THEMES ---------------------------- */
+@font-face {
+	font-family: "Rethink Sans";
+	font-style: normal;
+	font-weight: 400 800;
+	src: url("chrome-extension://__MSG_@@extension_id__/fonts/RethinkSans_VF.ttf")
+		format("truetype");
+	font-display: swap;
+}
+
+@theme inline {
+	--font-sans: "Rethink Sans", ui-sans-serif, system-ui, sans-serif,
+		"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+		"Noto Color Emoji";
+	--radius-md: 0.5rem;
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-destructive: var(--destructive);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+}
+
+:root {
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.141 0.005 285.823);
+	--primary: oklch(0.58 0.21 258.04);
+	--primary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.967 0.001 286.375);
+	--muted-foreground: oklch(0.552 0.016 285.938);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.92 0.004 286.32);
+	--input: oklch(0.92 0.004 286.32);
+	--ring: oklch(0.705 0.015 286.067);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--background: oklch(0.141 0.005 285.823);
+		--foreground: oklch(0.985 0 0);
+		--primary: oklch(0.72 0.15 251);
+		--primary-foreground: oklch(0.21 0.006 285.885);
+		--muted: oklch(0.274 0.006 286.033);
+		--muted-foreground: oklch(0.705 0.015 286.067);
+		--destructive: oklch(0.704 0.191 22.216);
+		--border: oklch(1 0 0 / 10%);
+		--input: oklch(1 0 0 / 15%);
+		--ring: oklch(0.552 0.016 285.938);
+	}
+}
+
+/* ----------------------------- HTML ----------------------------- */
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+
+	body {
+		@apply min-w-[320px] bg-background text-foreground !font-sans !text-base antialiased;
+	}
+
+	button {
+		@apply cursor-pointer;
+	}
+}
+
+@layer components {
+	.wrapper {
+		@apply @container [--size:_960px] [max-inline-size:var(--size)] mx-auto px-4;
+	}
+
+	.btn {
+		@apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px];
+		@apply bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 active:scale-[0.975];
+	}
+	.btn-icon {
+		@apply size-9;
+	}
+
+	.h1 {
+		@apply text-3xl font-black tracking-wide;
+	}
+	.h2 {
+		@apply text-2xl font-bold tracking-wide;
+	}
+
+	.input {
+		@apply placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground dark:bg-input/30 border-input flex h-9 w-full min-w-0 rounded-md border bg-transparent px-3 py-1 text-sm shadow-xs transition-[color,box-shadow] outline-none;
+		@apply focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px];
+		@apply aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive;
+	}
+
+	.label {
+		@apply flex items-center gap-2 text-sm leading-none font-medium select-none;
+	}
+
+	.p {
+		@apply leading-relaxed text-balance;
+	}
+
+	.switch {
+		@apply data-[state=checked]:bg-primary data-[state=unchecked]:bg-input focus-visible:border-ring focus-visible:ring-ring/50 dark:data-[state=unchecked]:bg-input/80 inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:ring-[3px];
+	}
+	.switch-thumb {
+		@apply bg-background dark:data-[state=unchecked]:bg-foreground dark:data-[state=checked]:bg-primary-foreground pointer-events-none block size-4 rounded-full ring-0 transition-transform data-[state=checked]:translate-x-[calc(100%-2px)] data-[state=unchecked]:translate-x-0;
+	}
+}

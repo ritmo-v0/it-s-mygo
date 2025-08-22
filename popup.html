@@ -1,0 +1,67 @@
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Settings</title>
+
+		<!-- CSS -->
+		<link rel="stylesheet" href="src/css/styles.css" />
+	</head>
+	<body class="w-[360px] h-min border">
+		<main class="wrapper py-4 space-y-4">
+			<!-- URL Input -->
+			<div class="space-y-2">
+				<label for="url" class="label">Redirect URL</label>
+				<div class="flex items-center gap-4">
+					<input
+						id="url"
+						name="url"
+						type="url"
+						class="input"
+						placeholder="e.g. https://ritmo.dev/mygo"
+					/>
+					<button
+						type="button"
+						id="url-save"
+						title="Save URL"
+						class="btn btn-icon"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							width="24"
+							height="24"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="lucide lucide-check-icon lucide-check"
+						>
+							<path d="M20 6 9 17l-5-5" />
+						</svg>
+					</button>
+				</div>
+			</div>
+
+			<!-- AutoFocus Toggle -->
+			<div class="flex items-center gap-x-2">
+				<button
+					type="button"
+					id="autofocus"
+					name="autofocus"
+					class="switch"
+					data-state="unchecked"
+					aria-checked="false"
+				>
+					<span class="switch-thumb" data-state="unchecked"></span>
+				</button>
+				<label for="autofocus" class="label">
+					Auto focus on omnibox
+				</label>
+			</div>
+		</main>
+	</body>
+
+	<script src="src/js/storage.js"></script>
+</html>
